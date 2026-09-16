@@ -1,0 +1,54 @@
+{
+  "seed": 42,
+  "split": "normalized text deduplication, conflicting-label groups removed; stratified 80/20",
+  "sha256": "064a74bab47bb28c5368f46f4d7db1a4a7323e56bf738befd66dd873846e54cb",
+  "rawRows": 5574,
+  "rows": 5159,
+  "removed": 415,
+  "conflictingKeys": 0,
+  "train": 4127,
+  "test": 1032,
+  "counts": {
+    "ham": 4517,
+    "spam": 642
+  },
+  "accuracy": 0.9631782945736435,
+  "report": {
+    "ham": {
+      "precision": 0.9596602972399151,
+      "recall": 1.0,
+      "f1-score": 0.9794149512459371,
+      "support": 904.0
+    },
+    "spam": {
+      "precision": 1.0,
+      "recall": 0.703125,
+      "f1-score": 0.8256880733944955,
+      "support": 128.0
+    },
+    "accuracy": 0.9631782945736435,
+    "macro avg": {
+      "precision": 0.9798301486199575,
+      "recall": 0.8515625,
+      "f1-score": 0.9025515123202164,
+      "support": 1032.0
+    },
+    "weighted avg": {
+      "precision": 0.964663671225662,
+      "recall": 0.9631782945736435,
+      "f1-score": 0.9603480516674637,
+      "support": 1032.0
+    }
+  },
+  "confusion": [
+    [
+      904,
+      0
+    ],
+    [
+      38,
+      90
+    ]
+  ],
+  "version": "1.8.0"
+}
