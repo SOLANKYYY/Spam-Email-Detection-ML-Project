@@ -1,33 +1,30 @@
 # InboxLens — Message Classification Lab
 
-A browser-based SMS spam-classification lab using TF-IDF and Naive Bayes, with token explanations and evaluation after message deduplication.
+InboxLens classifies short SMS messages in the browser. Type a message, inspect the words that influence its spam score, and compare the result with the model’s measured precision and recall.
 
 **By Solanki Om Narendra · [SOLANKYYY](https://github.com/SOLANKYYY)**
 
-[Original repository](https://github.com/SOLANKYYY/Spam-Email-Detection-ML-Project) · [Dataset notes](DATASET.md) · [Deployment](DEPLOYMENT.md) · [Repository settings](REPOSITORY-DETAILS.md)
+**[Open InboxLens and classify an SMS](https://inboxlens-message-lab.vercel.app/)** · [Dataset notes](DATASET.md) · [Validation](VALIDATION.md) · [Source history](research/SOURCE.md)
 
-## Explore the website
+## Try the experiment
 
-Open `OPEN-InboxLens.html` for the self-contained main page, or serve the complete website:
+1. Try a sample SMS, then change one word and compare the scores.
+2. Inspect which tokens supply evidence for each class.
+3. Review how removing duplicate messages affected the training and test split.
 
-```powershell
+## Run locally
+
+Open `OPEN-InboxLens.html` for a self-contained version. To browse the full site, run the following command from the repository root and open [the local website](http://localhost:8000/docs/).
+
+```sh
 python -m http.server 8000
 ```
-
-Visit http://localhost:8000/docs/ . The exported model is bundled; Python training is not needed to view the site. No npm installation, API key, database or backend is required.
-
-## What you can do
-
-- Try an example or type a short message. Text is processed locally and is not sent to a server.
-- Inspect dataset facts, evidence and limitations.
-- Follow the method from input to output.
-- Read the source snapshots and reproduce supported experiments.
 
 ## Evidence and evaluation
 
 5,574 raw rows; 5,159 normalized unique messages; 415 removed; 4,127 train / 1,032 test. Accuracy 96.32%, spam precision 100.00%, spam recall 70.31%. Exact normalized duplicate messages cannot cross the split; near-duplicates may remain.
 
-New evaluations use scikit-learn 1.8.0. Full metrics and model conditions, where applicable, are recorded in `research/evaluation.json`. New runs are distinct from historical notebook outputs.
+The [saved evaluation](research/evaluation.json) records the scikit-learn run used for these results.
 
 ## Tools and architecture
 
@@ -58,14 +55,14 @@ After editing HTML, CSS, JavaScript or model data, regenerate the one-file previ
 | --- | --- |
 | `docs/` | Deployable website |
 | `docs/logic.js` | Pure calculation functions |
-| `docs/data.js` | Exported model/data or empty configuration |
+| `docs/data.js` | Vocabulary, feature weights and class priors for browser inference |
 | `scripts/` | Reproduction and standalone-page builder |
 | `research/original/` | Original code/data snapshots |
 | `research/` | Provenance and evaluation notes |
 | `tests/` | Numeric parity and interaction checks |
 | `OPEN-InboxLens.html` | Self-contained main-page preview |
 
-Original root-level code in your GitHub repository is preserved when this kit is copied over it. The supplied source snapshots are in `research/original/`. Run historical code only with its original dependencies; the showcase requirements cover the new exporters.
+The original SMS dataset and Python experiment are available in [the research archive](research/original/). The [export script](scripts/export_model.py) builds the model used by the browser.
 
 ## Interpretation and limitations
 
@@ -81,9 +78,9 @@ No. A classifier can miss spam and cannot verify links, senders or attachments. 
 
 Messages are lowercased and trimmed for duplicate detection before a stratified 80/20 split. Near-duplicates may remain. Evaluation covers this dataset, not modern or multilingual messaging.
 
-## Deploy and present
+## Hosting
 
-Deploy `docs` as a static site. Follow [DEPLOYMENT.md](DEPLOYMENT.md), then place the actual deployed URL in the GitHub About panel. Suggested repository name: `inboxlens-message-lab`. The name is a suggestion, not a completed rename.
+The hosted site serves the static files in [docs](docs/). The [deployment guide](DEPLOYMENT.md) explains how to publish your own copy.
 
 ## Attribution and licensing
 
